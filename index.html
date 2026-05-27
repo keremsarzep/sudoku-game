@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Minimalist Sudoku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        
+        <div id="main-menu" class="menu-container">
+            <div class="menu-logo">
+                <div class="logo-grid">
+                    <div>5</div><div>3</div><div>.</div>
+                    <div>6</div><div>.</div><div>.</div>
+                    <div>.</div><div>9</div><div>8</div>
+                </div>
+                <h1>SUDOKU</h1>
+                <p>Premium Arcade Edition</p>
+            </div>
+            <button onclick="showLevelSelect()" class="play-btn">PLAY GAME</button>
+        </div>
+
+        <div id="game-arena" class="game-arena hidden">
+            <div class="control-panel">
+                <div class="difficulty-section">
+                    <div class="difficulty-buttons">
+                        <button onclick="changeDifficulty('easy')" id="btn-easy" class="diff-btn active">Easy</button>
+                        <button onclick="changeDifficulty('medium')" id="btn-medium" class="diff-btn">Medium</button>
+                        <button onclick="changeDifficulty('hard')" id="btn-hard" class="diff-btn">Hard</button>
+                    </div>
+                    <div class="sub-level-buttons">
+                        <button onclick="changeSubLevel(1)" id="btn-sub-1" class="sub-btn active">Lvl 1</button>
+                        <button onclick="changeSubLevel(2)" id="btn-sub-2" class="sub-btn">Lvl 2</button>
+                        <button onclick="changeSubLevel(3)" id="btn-sub-3" class="sub-btn">Lvl 3</button>
+                    </div>
+                </div>
+                
+                <div class="stats-box">
+                    <div id="lives-display" class="lives-box">❤️ ❤️ ❤️</div>
+                    <div class="timer-wrapper">
+                        <button onclick="togglePause()" id="pause-btn" class="pause-btn">⏸️</button>
+                        <div class="timer-box">⏱️ <span id="timer">00:00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div id="sudoku-board" class="sudoku-board"></div>
+                
+                <div id="game-over-overlay" class="overlay hidden">
+                    <h2>GAME OVER</h2>
+                    <p>You made 3 mistakes!</p>
+                    <button onclick="restartCurrentLevel()" class="retry-btn">Try Again</button>
+                </div>
+
+                <div id="win-overlay" class="overlay win-bg hidden">
+                    <h2>LEVEL COMPLETED!</h2>
+                    <p id="win-time-text">Time: 00:00</p>
+                    <p style="color: #34a853; font-size: 13px;">This level is now completed.</p>
+                    <button onclick="loadNextAvailableLevel()" class="next-btn">Next Level ➔</button>
+                </div>
+
+                <div id="pause-overlay" class="overlay hidden">
+                    <h2>GAME PAUSED</h2>
+                    <p>Sshh... The clock is stopped.</p>
+                    <button onclick="togglePause()" class="retry-btn" style="background: #007aff;">Resume Game</button>
+                </div>
+            </div>
+
+            <div id="number-pad" class="number-pad"></div>
+
+            <div class="arena-footer">
+                <button onclick="backToMenu()" class="footer-btn text-muted">⬅ Menu</button>
+                <button onclick="restartCurrentLevel()" class="footer-btn">Restart Level</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

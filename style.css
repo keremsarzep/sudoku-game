@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: #0d1527;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* YENİ: ANA MENÜ STİLLERİ */
+.menu-container {
+    background: #111a30;
+    border-radius: 24px;
+    padding: 40px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.menu-logo h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #798eb4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.menu-logo p {
+    font-size: 13px;
+    color: #5d739c;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* Mini Estetik Sudoku İkon Izgarası */
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 72px;
+    height: 72px;
+    gap: 4px;
+    margin: 0 auto;
+}
+
+.logo-grid div {
+    background: #16223f;
+    border-radius: 4px;
+    color: #007aff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.play-btn {
+    background: #ffffff;
+    color: #0d1527;
+    border: none;
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.play-btn:hover {
+    transform: scale(1.02);
+    opacity: 0.95;
+}
+
+/* Oyun Sahnesi Alanı */
+.game-arena {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #111a30;
+    padding: 14px;
+    border-radius: 14px;
+}
+
+.difficulty-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.difficulty-buttons, .sub-level-buttons { display: flex; gap: 4px; }
+
+.diff-btn, .sub-btn {
+    background: #1d2a4d;
+    color: #798eb4;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sub-btn { background: #16223f; color: #5d739c; }
+.diff-btn:hover, .sub-btn:hover { color: #ffffff; }
+
+.diff-btn.active, .sub-btn.active {
+    background: #ffffff !important;
+    color: #0d1527 !important;
+    border: none !important;
+    opacity: 1 !important;
+}
+
+/* YEŞİL BAŞARI RENKLERİ (KİLİTLİ) */
+.diff-btn.locked, .sub-btn.locked {
+    background: #1c3d27 !important;
+    border: 1px solid #34a853 !important;
+    color: #a8e6cf !important;
+    cursor: not-allowed !important;
+    opacity: 0.85;
+}
+
+.stats-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #1d2a4d;
+    padding-top: 8px;
+}
+
+.lives-box { font-size: 14px; letter-spacing: 2px; }
+.timer-box {
+    font-size: 13px;
+    font-weight: 700;
+    color: #007aff;
+    font-family: monospace;
+    background: #1d2a4d;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.board-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+
+.sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    background: #16223f;
+    border: 3px solid #1d2a4d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cell {
+    background: #111a30;
+    border: 1px solid #1d2a4d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 500;
+    color: #007aff;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cell.original { color: #ffffff; font-weight: 700; }
+.cell:nth-child(3n) { border-right: 2px solid #3b4e7a; }
+.cell:nth-child(9n) { border-right: none; }
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #3b4e7a; }
+
+.cell.selected { background: #1e3a6d !important; box-shadow: inset 0 0 0 2px #007aff; }
+.cell.highlighted { background: #162444; }
+.cell.wrong { background: #441c24 !important; color: #ff453a !important; }
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(13, 21, 39, 0.96);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    z-index: 20;
+}
+
+.overlay h2 { color: #ff453a; font-size: 32px; font-weight: 800; }
+.win-bg h2 { color: #34a853 !important; }
+.overlay p { color: #798eb4; font-size: 15px; }
+
+.retry-btn, .next-btn {
+    background: #ff453a; color: #ffffff; border: none;
+    padding: 10px 24px; font-size: 14px; font-weight: 700;
+    border-radius: 20px; cursor: pointer;
+}
+.next-btn { background: #34a853; }
+
+.number-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.number-pad button {
+    background: #111a30; color: #ffffff; border: 1px solid #1d2a4d;
+    padding: 12px 0; font-size: 18px; font-weight: 600; border-radius: 10px; cursor: pointer;
+}
+.number-pad button.completed {
+    background: #1c3d27 !important;
+    border-color: #34a853 !important;
+    color: #a8e6cf !important;
+}
+
+.number-pad .clear-btn { background: #2a1b20; color: #ff453a; border-color: #441c24; }
+
+/* Alt Menü Paneli */
+.arena-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.footer-btn {
+    flex: 1;
+    background: #111a30;
+    border: 1px solid #1d2a4d;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.footer-btn.text-muted {
+    color: #798eb4;
+}
+
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Önceki stillere ek olarak/güncellenerek eklenen kısımlar: */
+
+.timer-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pause-btn {
+    background: #1d2a4d;
+    border: none;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.pause-btn:hover {
+    background: #253766;
+}
+
+/* Oyun durdurulduğunda tahtanın içeriğini flulaştırma efekti */
+.sudoku-board.blurred {
+    filter: blur(12px);
+    pointer-events: none; /* Duraklatılmışken hücrelere tıklanamasın */
+}
+
+/* Diğer mevcut CSS kodları aynen korunuyor */
